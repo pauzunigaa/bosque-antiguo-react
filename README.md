@@ -84,7 +84,9 @@ Abrir la dirección local indicada por Vite (normalmente `http://localhost:5173`
 
 Proyecto académico de desarrollo web, integrado en el ecosistema de Bosque Antiguo. Permite evidenciar la comunicación entre una aplicación React y una API REST.
 
-<!-- Añadir una captura real del catálogo cuando la API y el frontend estén corriendo:
-![Catálogo de productos](docs/images/catalogo.png)
-No publicar capturas que contengan información privada. -->
+## Demostración del proyecto colaborativo
+
+[![Captura real del catálogo de la demostración](https://raw.githubusercontent.com/pauzunigaa/pauzunigaa/main/assets/projects/bosque-antiguo/catalogo.jpg)](https://github.com/pauzunigaa/pauzunigaa/blob/main/proyectos/bosque-antiguo.md)
+
+[Ver capturas, video y caso de estudio](https://github.com/pauzunigaa/pauzunigaa/blob/main/proyectos/bosque-antiguo.md). La grabación corresponde a una versión local más completa del proyecto colaborativo y no equivale a las funcionalidades de la rama `feat/bootstrap` documentadas arriba.
 
