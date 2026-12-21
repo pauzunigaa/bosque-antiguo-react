@@ -1,127 +1,90 @@
-# Bosque Antiguo | Microservicio de productos
+# Bosque Antiguo | Frontend de catálogo
 
-> Backend REST para gestionar el catálogo, las categorías y el inventario de un sistema de comercio electrónico. Proyecto académico colaborativo de Duoc UC.
+> Interfaz web para consultar productos de Bosque Antiguo y visualizar información obtenida desde el microservicio de productos. Proyecto académico colaborativo de Duoc UC.
 
-![Java 17](https://img.shields.io/badge/Java-17-42638F?style=flat-square)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.5-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-build-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
-![Oracle](https://img.shields.io/badge/Oracle-JDBC-BA3333?style=flat-square)
-![REST](https://img.shields.io/badge/API-REST-42638F?style=flat-square)
+![React](https://img.shields.io/badge/React-19-42638F?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-7552A0?style=flat-square&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ESM-E8B936?style=flat-square&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
 
-## Descripción
+## Objetivo
 
-Este repositorio forma parte de Bosque Antiguo, un proyecto de comercio electrónico organizado en microservicios. El servicio concentra la lógica de productos, categorías y stock, exponiendo una API REST consumible desde aplicaciones cliente.
+Integrar una interfaz de catálogo de productos con un backend independiente, aplicando componentes React, estado, consumo de APIs REST y separación de responsabilidades.
 
-## Funcionalidades del microservicio
+Este README documenta la implementación de la rama `feat/bootstrap`. Se trata del frontend de catálogo disponible en este repositorio, no de todos los módulos del e-commerce desarrollado en equipo.
 
-- Crear, listar, consultar y actualizar productos.
-- Filtrar productos disponibles y modificar su disponibilidad.
-- Desactivar productos mediante eliminación lógica.
-- Crear, consultar, actualizar y eliminar categorías.
-- Consultar y actualizar inventario, y reducir el stock de un producto.
-- Documentación de operaciones de productos y categorías mediante anotaciones OpenAPI.
-- Dependencias de seguridad para autenticación JWT y control de acceso.
+## Funcionalidades disponibles
+
+- Consulta de productos desde la API.
+- Visualización de imagen, nombre, descripción y precio.
+- Estado de carga y manejo de errores de la solicitud.
+- Organización del código en páginas y servicios de acceso a datos.
 
 ## Arquitectura
 
 ```mermaid
 flowchart LR
-  A["Frontend React / otros clientes"] --> B["Controladores REST"]
-  B --> C["Servicios: lógica de negocio"]
-  C --> D["Repositorios Spring Data JPA"]
-  D --> E["Base de datos Oracle"]
-  F["Configuración y seguridad"] -.-> B
+  A["App.jsx"] --> B["Productos.jsx"]
+  B --> C["services/productos.js"]
+  C --> D["services/api.js"]
+  D --> E["API REST: /api/v1/products"]
+  E --> F["Microservicio Java / Spring Boot"]
 ```
 
-El código separa responsabilidades en los paquetes `controller`, `service`, `repository`, `model`, `config` y `exception`.
+## Tecnologías
 
-## Stack tecnológico
+React 19 · JavaScript · Vite 7 · Bootstrap 5 (dependencia del proyecto) · CSS · Fetch API · ESLint · Git/GitHub.
 
-| Capa | Tecnología |
+| Archivo | Responsabilidad |
 | --- | --- |
-| Lenguaje | Java 17 |
-| Framework | Spring Boot 3.3.5 |
-| API | Spring Web (REST) |
-| Persistencia | Spring Data JPA, driver Oracle JDBC |
-| Seguridad | Spring Security, JJWT |
-| Documentación | Springdoc OpenAPI 2.2.0 |
-| Herramientas | Maven Wrapper, Lombok |
-| Pruebas | Spring Boot Starter Test |
+| `src/App.jsx` | Componente raíz |
+| `src/pages/Productos.jsx` | Carga y presentación de productos |
+| `src/services/productos.js` | Solicitud del catálogo |
+| `src/services/api.js` | Cliente HTTP y configuración de URL base |
 
-## Endpoints
+## Instalación
 
-### Productos
-
-| Método | Ruta | Operación |
-| --- | --- | --- |
-| GET | `/api/v1/products` | Listar productos; admite `?disponibles=true` |
-| GET | `/api/v1/products/{id}` | Consultar por identificador |
-| POST | `/api/v1/products` | Crear producto |
-| PUT | `/api/v1/products/{id}` | Actualizar producto |
-| PATCH | `/api/v1/products/{id}/disponibilidad` | Modificar disponibilidad |
-| DELETE | `/api/v1/products/{id}` | Desactivar producto |
-| PUT | `/api/v1/products/{id}/reducir-stock?cantidad=1` | Reducir stock |
-
-### Categorías e inventario
-
-| Método | Ruta | Operación |
-| --- | --- | --- |
-| GET | `/api/v1/categories` | Listar categorías |
-| GET | `/api/v1/categories/{id}` | Consultar categoría |
-| POST | `/api/v1/categories` | Crear categoría |
-| PUT | `/api/v1/categories/{id}` | Actualizar categoría |
-| DELETE | `/api/v1/categories/{id}` | Eliminar categoría |
-| GET | `/api/v1/stock` | Consultar inventario |
-| PUT | `/api/v1/stock/{productoId}` | Actualizar stock del producto |
-
-Las rutas corresponden a los controladores del repositorio. Los permisos y datos requeridos dependen de la configuración de seguridad y de los modelos del proyecto.
-
-## Ejecutar en local
-
-**Requisitos:** JDK 17, Git y acceso autorizado a una base de datos Oracle compatible con la configuración del servicio. El repositorio incluye Maven Wrapper.
+Requisitos: Git, npm y una versión compatible de Node.js (20.19+ o 22.12+ para Vite 7).
 
 ```bash
-git clone https://github.com/pauzunigaa/bosque-antiguo-producto.git
-cd bosque-antiguo-producto
+git clone --branch feat/bootstrap https://github.com/pauzunigaa/bosque-antiguo-react.git
+cd bosque-antiguo-react
+npm ci
 ```
 
-Revisar `src/main/resources/` y definir la configuración de conexión local antes de iniciar el servicio. Spring Boot permite proporcionar las propiedades de datasource mediante variables de entorno estándar, como `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD`. Si se utiliza Oracle Wallet, configurar sus archivos de forma privada.
+Crear un archivo local `.env.local` si se necesita cambiar la URL del backend:
 
-**No versionar credenciales, tokens ni archivos de wallet.**
+```dotenv
+VITE_API_URL=http://localhost:8080/api/v1
+```
 
-Linux/macOS:
+Ese es también el valor por defecto del cliente HTTP. Iniciar previamente el [microservicio de productos](https://github.com/pauzunigaa/bosque-antiguo-producto), con su base de datos configurada.
 
 ```bash
-./mvnw spring-boot:run
+npm run dev
 ```
 
-Windows PowerShell:
+Abrir la dirección local indicada por Vite (normalmente `http://localhost:5173`). Para consumir el catálogo, el backend debe estar disponible y permitir el origen del frontend.
 
-```powershell
-.\mvnw.cmd spring-boot:run
-```
+## Comandos
 
-El frontend de desarrollo utiliza `http://localhost:8080/api/v1` por defecto; verificar el puerto configurado. En el entorno local se puede consultar Swagger UI si Springdoc se encuentra habilitado y la configuración de seguridad permite el acceso.
-
-### Compilación y pruebas
-
-```bash
-./mvnw clean test
-./mvnw clean package
-```
-
-En Windows, usar `.\mvnw.cmd` en lugar de `./mvnw`. Las pruebas pueden requerir una base de datos o configuración de prueba.
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Compilación para producción |
+| `npm run lint` | Análisis estático de código |
+| `npm run preview` | Vista previa de la compilación |
 
 ## Repositorios relacionados
 
-- [Frontend React](https://github.com/pauzunigaa/bosque-antiguo-react)
-- [Repositorio del proyecto Bosque Antiguo](https://github.com/pauzunigaa/bosque-antiguo)
+- [Microservicio de productos — Java y Spring Boot](https://github.com/pauzunigaa/bosque-antiguo-producto)
+- [Bosque Antiguo — repositorio del proyecto](https://github.com/pauzunigaa/bosque-antiguo)
 
-## Contexto profesional
+## Contexto
 
-Proyecto desarrollado en equipo durante la formación de Analista Programador. Participación de Paulina Zúñiga en Bosque Antiguo, con foco en desarrollo web y el dominio de productos. Las funcionalidades y dependencias descritas representan el alcance técnico del microservicio colaborativo, no una atribución exclusiva de su implementación.
+Proyecto académico de desarrollo web, integrado en el ecosistema de Bosque Antiguo. Permite evidenciar la comunicación entre una aplicación React y una API REST.
 
-<!-- Sugerencia de documentación: una vez obtenidas capturas reales y autorizadas,
-subir docs/images/swagger.png y docs/images/architecture.png y enlazarlas aquí.
-No incluir credenciales, hosts privados ni datos de clientes. -->
+<!-- Añadir una captura real del catálogo cuando la API y el frontend estén corriendo:
+![Catálogo de productos](docs/images/catalogo.png)
+No publicar capturas que contengan información privada. -->
 
