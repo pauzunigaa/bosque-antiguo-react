@@ -9,7 +9,7 @@
 
 ## Objetivo
 
-Integrar una interfaz de catálogo de productos con un backend independiente, aplicando componentes React, estado, consumo de APIs REST y separación de responsabilidades.
+Bosque Antiguo fue un proyecto colaborativo de mi formación como Analista Programador. En este repositorio comparto la implementación del catálogo en React, que se comunica con el backend mediante una API REST. El objetivo de esta etapa fue integrar la interfaz y el servicio de productos, trabajando con componentes, estado y separación de responsabilidades.
 
 Este README documenta la implementación de la rama `feat/bootstrap`. Se trata del frontend de catálogo disponible en este repositorio, no de todos los módulos del e-commerce desarrollado en equipo.
 
@@ -82,7 +82,7 @@ Abrir la dirección local indicada por Vite (normalmente `http://localhost:5173`
 
 ## Contexto
 
-Proyecto académico de desarrollo web, integrado en el ecosistema de Bosque Antiguo. Permite evidenciar la comunicación entre una aplicación React y una API REST.
+Esta etapa del proyecto me permitió comprender cómo se integra el frontend con los servicios backend. Mi participación principal se centró en el microservicio de productos; el catálogo y la demostración muestran también el trabajo de mi equipo.
 
 ## Demostración del proyecto colaborativo
 
